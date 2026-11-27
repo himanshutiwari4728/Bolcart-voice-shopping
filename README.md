@@ -38,13 +38,7 @@ Then visit `http://localhost:8000`.
 - Text-to-speech read-back where supported.
 - Demo orders persist in browser `localStorage`.
 
-## GitHub Pages deployment
 
-1. Create a repository, e.g. `bolcart-voice-shopping`.
-2. Upload the project files to the repository root.
-3. Open **Settings → Pages**.
-4. Select **Deploy from a branch**, then `main` and `/ (root)`.
-5. Save and open the published HTTPS URL.
 
 ## Important prototype limitations
 
