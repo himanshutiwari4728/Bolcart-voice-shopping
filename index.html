@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Voice-first shopping list prototype for local Indian grocery stores.">
+  <title>BolCart — Voice Shopping Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">B</span><div><strong>BolCart</strong><small>Speak your shopping list</small></div></div>
+    <nav><button class="nav-btn active" data-view="customer">Customer</button><button class="nav-btn" data-view="shopkeeper">Shopkeeper</button></nav>
+  </header>
+
+  <main>
+    <section id="customer-view" class="view">
+      <div class="hero">
+        <div><span class="eyebrow">VOICE-FIRST LOCAL SHOPPING</span><h1>Your list.<br><span>Just say it.</span></h1>
+          <p>Tell BolCart what you need in English, Hindi, Gujarati, or a mix. Review your list, then send it to your local shop.</p></div>
+        <div class="hero-note"><span>🎙️</span><strong>No typing required</strong><small>Voice is the main way to create and edit your list.</small></div>
+      </div>
+
+      <div class="layout">
+        <section class="panel voice-panel">
+          <div class="panel-head"><div><span class="eyebrow">STEP 1</span><h2>Tell us what you need</h2></div><span class="live-pill"><i></i> READY</span></div>
+          <label for="language">Voice language</label>
+          <select id="language"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="gu-IN">Gujarati</option></select>
+          <button id="mic" class="mic-button" aria-label="Start voice input"><span>🎙️</span><strong>Tap to speak</strong><small>Allow microphone access when asked</small></button>
+          <p id="voice-status" class="status" aria-live="polite">Or try the example below to test the prototype.</p>
+          <div class="demo-row"><button id="demo" class="secondary">Try sample order</button><button id="speak-list" class="text-btn">Read list aloud</button></div>
+          <label for="transcript" class="field-label">Recognised speech / manual fallback</label>
+          <textarea id="transcript" rows="3" placeholder="Your recognised words will appear here. You can also type a test sentence."></textarea>
+          <button id="process" class="primary full">Add items from text</button>
+          <p class="hint">Voice recognition uses your browser's speech service when available. The text box is a fallback for unsupported browsers.</p>
+        </section>
+
+        <section class="panel list-panel">
+          <div class="panel-head"><div><span class="eyebrow">STEP 2</span><h2>Your shopping list</h2></div><span id="item-count" class="count">0 items</span></div>
+          <div id="items" class="items empty"><div class="empty-icon">🧺</div><strong>Your list is empty</strong><p>Speak a list or try the sample order.</p></div>
+          <div class="add-row"><input id="quick-item" placeholder="Quick fallback: e.g. 1 packet tea" aria-label="Add an item"><button id="quick-add" class="secondary">Add</button></div>
+          <div class="confirm-box">
+            <label for="customer-name">Your name (optional)</label><input id="customer-name" placeholder="e.g. Asha">
+            <button id="submit-order" class="primary full" disabled>Confirm & send to shopkeeper →</button>
+            <small id="submit-status">Review quantities before sending.</small>
+          </div>
+        </section>
+      </div>
+      <div class="footnote">Prototype note: orders are stored in this browser on this device. Open the Shopkeeper tab to see submitted demo orders.</div>
+    </section>
+
+    <section id="shopkeeper-view" class="view hidden">
+      <div class="hero shop-hero"><div><span class="eyebrow">LOCAL STORE WORKSPACE</span><h1>Orders, <span>organised.</span></h1><p>View customer requests and update preparation status from one simple dashboard.</p></div><div class="hero-note"><span>🏪</span><strong>Shopkeeper demo</strong><small>Orders submitted on the customer screen appear here in this browser.</small></div></div>
+      <div class="panel">
+        <div class="panel-head"><div><span class="eyebrow">INCOMING REQUESTS</span><h2>Order dashboard</h2></div><button id="clear-orders" class="text-btn">Clear demo orders</button></div>
+        <div id="orders" class="orders empty"><div class="empty-icon">📦</div><strong>No orders yet</strong><p>Submit an order from the Customer tab to see it here.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer>BolCart prototype · Voice-first ordering for neighbourhood retail</footer>
+  <script src="app.js"></script>
+</body>
+</html>

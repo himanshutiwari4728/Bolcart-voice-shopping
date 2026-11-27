@@ -1,0 +1,7 @@
+# Keep the Docker build context small.
+.git
+.github
+.env
+*.zip
+README.md
+pitch_deck.pdf

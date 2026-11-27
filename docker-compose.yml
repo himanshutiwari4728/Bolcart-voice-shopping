@@ -1,0 +1,9 @@
+services:
+  bolcart:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bolcart-prototype
+    ports:
+      - "3000:80"
+    restart: unless-stopped
